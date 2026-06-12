@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS - Manajemen PHPL Kayu Matoa + Artikel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: #1b5e20;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .phpl-badge, .uas-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #2e7d32;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .uas-badge {
+            background: #2196f3;
+            color: white;
+        }
+
+        /* Style untuk artikel */
+        .article-section {
+            background: #fef9e6;
+            border-left: 5px solid #ff9800;
+            margin: 20px 25px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .article-section h2 {
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .article-section h3 {
+            color: #bf360c;
+            margin: 15px 0 10px 0;
+        }
+
+        .article-section p {
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .article-section .highlight {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            background: #f1f8e9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #1b5e20;
+            border-bottom: 2px solid #81c784;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            background: #4caf50;
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #a5d6a7;
+            color: #1b5e20;
+        }
+
+        .btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+            transform: scale(1.02);
+        }
+
+        .btn-danger {
+            background: #d32f2f;
+        }
+
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+
+        .btn-success {
+            background: #388e3c;
+        }
+
+        .btn-primary {
+            background: #1976d2;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #1b5e20;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            table {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌳 SISTEM MANAJEMEN PHPL KAYU MATOA</h1>
+        <p>Pengelolaan Hutan Produksi Lestari - Tugas UAS</p>
+        <div class="badge-container">
+            <div class="phpl-badge">🏆 Target PHPL Berkelanjutan</div>
+            <div class="uas-badge">📚 Tugas Akhir Semester - Sistem Informasi Manajemen</div>
+        </div>
+    </header>
+
+    <!-- ========== ARTIKEL PENJELASAN PHPL (Seperti di Screenshot) ========== -->
+    <div class="article-section">
+        <h2>📖 Mengenal Arsitektur Kepatuhan Hutan: Aturan Main Biar Hutan Indonesia Dilirik Pasar Dunia</h2>
+        
+        <div class="info-box">
+            <strong>⏱️ Waktu Baca:</strong> Kepatuhan & Kelestarian Hutan
+        </div>
+
+        <h3>🏛️ Apa Itu Arsitektur Manajerial-Kepatuhan Pengelolaan Hutan Lestari?</h3>
+        
+        <p><strong>Arsitektur manajerial-kepatuhan pengelolaan hutan lestari</strong> adalah sebuah sistem rancangan kerja di dalam organisasi (seperti perusahaan perhutanan atau kementerian) yang mengatur bagaimana cara mengelola hutan secara benar, sekaligus memastikan bahwa seluruh pekerja dan operasional di lapangan benar-benar patuh pada aturan kelestarian alam.</p>
+
+        <p>Sistem ini memastikan perusahaan tidak hanya berfokus pada keuntungan (menebang pohon), tetapi juga wajib menanam kembali, menjaga satwa, dan mematuhi hukum yang berlaku. Di Indonesia, sistem ini sangat penting karena hutan tropis kita adalah paru-paru dunia dan sumber kehidupan masyarakat adat.</p>
+
+        <div class="highlight">
+            <strong>✨ Mengapa Ini Penting?</strong><br>
+            Dengan adanya arsitektur kepatuhan yang kuat, produk kayu dari Indonesia bisa mendapatkan sertifikasi PHPL (Pengelolaan Hutan Produksi Lestari). Sertifikasi ini menjadi "tiket emas" agar kayu Indonesia bisa diterima di pasar global seperti Eropa dan Amerika yang mensyaratkan produk kayu berasal dari sumber legal dan lestari.
+        </div>
+
+        <h3>🌏 Komponen Utama Sistem Kepatuhan PHPL</h3>
+        <p>Berdasarkan standar nasional dan internasional (seperti FSC dan SVLK), ada beberapa komponen utama yang harus ada dalam arsitektur kepatuhan pengelolaan hutan lestari:</p>
+
+        <ul style="margin-left: 25px; margin-bottom: 15px;">
+            <li><strong>✅ Legalitas & Tata Kelola</strong> - Semua izin usaha dan dokumen legal harus lengkap.</li>
+            <li><strong>✅ Teknik Silvikultur (Tebang-Tanam)</strong> - Setiap pohon yang ditebang harus diganti dengan bibit baru.</li>
+            <li><strong>✅ Perlindungan Lingkungan</strong> - Menjaga flora, fauna, dan daerah resapan air.</li>
+            <li><strong>✅ Kesejahteraan Masyarakat</strong> - Melibatkan masyarakat sekitar hutan dalam pengelolaan.</li>
+            <li><strong>✅ Pelacakan & Inventarisasi</strong> - Semua pohon harus terdata dan tercatat riwayatnya.</li>
+        </ul>
+
+        <p>Sistem informasi manajemen seperti yang diimplementasikan dalam halaman ini adalah salah satu bentuk nyata dari arsitektur kepatuhan PHPL. Dengan sistem ini, setiap pohon Matoa (kayu unggulan lokal) tercatat dengan jelas: mulai dari ID pohon, lokasi, tahun tanam, estimasi volume, hingga statusnya (tumbuh, siap tebang, atau sudah ditebang).</p>
+
+        <div class="highlight">
+            <strong>📊 Indikator Kinerja PHPL dalam Sistem Ini:</strong><br>
+            • Jumlah pohon terdaftar → menandakan inventarisasi yang baik<br>
+            • Volume panen per bulan → memastikan tidak over eksploitasi<br>
+            • Rasio tebang vs tanam → memastikan keberlanjutan<br>
+            • Progress bar kesiapan PHPL → evaluasi mandiri menuju sertifikasi
+        </div>
+
+        <p>Dengan menggunakan sistem seperti ini, perusahaan perkayuan dapat dengan mudah mendokumentasikan seluruh aktivitas pengelolaan hutan, memudahkan proses audit, dan pada akhirnya mendapatkan sertifikasi PHPL yang membuat produk kayu mereka kompetitif di pasar global.</p>
+        
+        <div class="info-box">
+            <strong>💡 Kesimpulan:</strong> Arsitektur kepatuhan bukan hanya sekadar aturan, tetapi sebuah sistem yang terintegrasi antara kebijakan, prosedur, sumber daya manusia, dan teknologi informasi. Halaman ini adalah contoh implementasi sederhana dari sistem tersebut untuk komoditas kayu Matoa.
+        </div>
+    </div>
+
+    <!-- ========== APLIKASI MANAJEMEN PHPL ========== -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>📊 Indikator Kinerja PHPL</h3>
+            <div class="stat-number" id="totalTrees">0</div>
+            <p>Pohon Matoa Terdaftar</p>
+            <div class="stat-number" id="harvestVolume">0 m³</div>
+            <p>Volume Panen (Bulan Ini)</p>
+            <div class="stat-number" id="totalPlant">0</div>
+            <p>Total Penanaman (Seumur Hidup)</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="phplProgress"></div>
+            </div>
+            <p id="progressText">Kesiapan PHPL: 0%</p>
+        </div>
+
+        <div class="card">
+            <h3>📈 Rencana Tebang & Tanam</h3>
+            <div class="form-group">
+                <label>Jenis Kegiatan:</label>
+                <select id="activityType">
+                    <option value="tebang">Tebang (Panen)</option>
+                    <option value="tanam">Tanam Bibit Baru</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Pohon / Volume (m³):</label>
+                <input type="number" id="activityValue" placeholder="Masukkan jumlah">
+            </div>
+            <button class="btn btn-success" onclick="recordActivity()">✅ Catat Kegiatan Lestari</button>
+        </div>
+
+        <div class="card">
+            <h3>📋 Prinsip PHPL Terpenuhi</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✅ Legalitas & Tata Kelola</li>
+                <li>✅ Teknik Silvikultur (Tebang-Tanam)</li>
+                <li>✅ Perlindungan Lingkungan</li>
+                <li>✅ Kesejahteraan Masyarakat</li>
+                <li>✅ Pelacakan & Inventarisasi</li>
+                <li>✅ Sistem Informasi Manajemen</li>
+            </ul>
+            <p style="margin-top: 10px; font-size:0.9em;">Sistem ini mendukung dokumentasi menuju PHPL.</p>
+        </div>
+    </div>
+
+    <div style="padding: 0 25px 25px 25px;">
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>📝 Inventaris Pohon Matoa</h3>
+            <div class="action-buttons">
+                <button class="btn" onclick="showAddTreeModal()">➕ Tambah Pohon</button>
+                <button class="btn btn-primary" onclick="exportToCSV()">📎 Export ke CSV</button>
+                <button class="btn" onclick="refreshTable()">🔄 Refresh</button>
+            </div>
+            <div id="treeTableContainer" style="overflow-x: auto;">
+                <table id="treeTable">
+                    <thead>
+                        <tr><th>ID Pohon</th><th>Lokasi</th><th>Tahun Tanam</th><th>Estimasi Volume (m³)</th><th>Status</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody id="treeTableBody">
+                        <tr><td colspan="6">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📜 Log Aktivitas PHPL (Tebang/Tanam)</h3>
+            <div style="overflow-x: auto; max-height: 300px; overflow-y: auto;">
+                <table>
+                    <thead>
+                        <tr><th>Tanggal</th><th>Jenis</th><th>Jumlah/Volume</th><th>Keterangan</th></tr>
+                    </thead>
+                    <tbody id="activityLogBody">
+                        <tr><td colspan="4">Belum ada aktivitas</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 - Tugas UAS Sistem Informasi Manajemen</p>
+        <p>Sistem Manajemen PHPL Kayu Matoa | Implementasi Arsitektur Kepatuhan Pengelolaan Hutan Lestari</p>
+    </div>
+</div>
+
+<!-- Modal Tambah Pohon -->
+<div id="treeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>🌱 Tambah Pohon Matoa</h3>
+        <div class="form-group">
+            <label>ID Pohon (Unik):</label>
+            <input type="text" id="treeId" placeholder="Contoh: MT-001">
+        </div>
+        <div class="form-group">
+            <label>Lokasi (Blok/Kebun):</label>
+            <input type="text" id="treeLocation" placeholder="Blok A">
+        </div>
+        <div class="form-group">
+            <label>Tahun Tanam:</label>
+            <input type="number" id="treePlantYear" placeholder="2020">
+        </div>
+        <div class="form-group">
+            <label>Estimasi Volume (m³):</label>
+            <input type="number" id="treeVolume" step="0.1" placeholder="0.0">
+        </div>
+        <div class="form-group">
+            <label>Status:</label>
+            <select id="treeStatus">
+                <option value="Tumbuh">Tumbuh</option>
+                <option value="Siap Tebang">Siap Tebang</option>
+                <option value="Ditebang">Ditebang</option>
+            </select>
+        </div>
+        <button class="btn btn-success" onclick="addTree()">Simpan Pohon</button>
+    </div>
+</div>
+
+<script>
+    // Data dengan LocalStorage
+    let trees = [];
+    let activityLog = [];
+
+    function loadData() {
+        const savedTrees = localStorage.getItem('phpl_trees');
+        const savedLogs = localStorage.getItem('phpl_logs');
+        
+        if(savedTrees) {
+            trees = JSON.parse(savedTrees);
+        } else {
+            trees = [
+                { id: "MT-001", location: "Blok A", plantYear: 2018, volume: 1.2, status: "Siap Tebang" },
+                { id: "MT-002", location: "Blok B", plantYear: 2019, volume: 0.9, status: "Tumbuh" },
+                { id: "MT-003", location: "Blok A", plantYear: 2020, volume: 0.6, status: "Tumbuh" },
+                { id: "MT-004", location: "Blok C", plantYear: 2017, volume: 1.5, status: "Siap Tebang" },
+                { id: "MT-005", location: "Blok D", plantYear: 2021, volume: 0.4, status: "Tumbuh" }
+            ];
+        }
+        
+        if(savedLogs) {
+            activityLog = JSON.parse(savedLogs);
+        } else {
+            activityLog = [];
+            addActivityLogInternal("tanam", 3, "Penanaman awal 3 bibit Matoa (program PHPL)");
+            addActivityLogInternal("tebang", 0.8, "Penebangan terencana pohon MT-001 sesuai RKT");
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('phpl_trees', JSON.stringify(trees));
+        localStorage.setItem('phpl_logs', JSON.stringify(activityLog));
+    }
+
+    function addActivityLogInternal(type, value, description) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('id-ID') + " " + now.toLocaleTimeString('id-ID');
+        activityLog.unshift({
+            date: now.toISOString(),
+            dateStr: dateStr,
+            type: type,
+            value: value,
+            desc: description
+        });
+        if(activityLog.length > 100) activityLog.pop();
+    }
+
+    function addActivityLog(type, value, description) {
+        addActivityLogInternal(type, value, description);
+        saveData();
+        renderActivityLog();
+        calculateStats();
+    }
+
+    function calculateStats() {
+        const totalTrees = trees.length;
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
+        let harvestedVolume = 0;
+        let totalPlant = 0;
+        
+        activityLog.forEach(log => {
+            const logDate = new Date(log.date);
+            if(log.type === "tebang" && logDate.getMonth() === currentMonth && logDate.getFullYear() === currentYear) {
+                harvestedVolume += log.value;
+            }
+            if(log.type === "tanam") {
+                totalPlant += log.value;
+            }
+        });
+        
+        document.getElementById("totalTrees").innerText = totalTrees;
+        document.getElementById("harvestVolume").innerText = harvestedVolume.toFixed(1);
+        document.getElementById("totalPlant").innerText = totalPlant;
+        
+        let score = 0;
+        if(totalTrees >= 10) score += 40;
+        else if(totalTrees >= 5) score += 20;
+        else score += 5;
+        
+        let recentPlant = false;
+        let sixMonthsAgo = new Date();
+        sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+        for(let log of activityLog) {
+            if(log.type === "tanam" && new Date(log.date) >= sixMonthsAgo) {
+                recentPlant = true;
+                break;
+            }
+        }
+        if(recentPlant) score += 30;
+        
+        let totalHarvest = activityLog.filter(l => l.type === "tebang").reduce((sum, l) => sum + l.value, 0);
+        let totalPlantVal = activityLog.filter(l => l.type === "tanam").reduce((sum, l) => sum + l.value, 0);
+        if(totalHarvest <= totalPlantVal + 2) score += 30;
+        else score += 10;
+        
+        let progressPercent = Math.min(100, Math.floor(score));
+        document.getElementById("phplProgress").style.width = progressPercent + "%";
+        let progressText = progressPercent >= 80 ? "🌟 Mendekati PHPL - Lestari" : (progressPercent >= 50 ? "📈 Progress Sedang menuju PHPL" : "⚠️ Perlu Peningkatan Pengelolaan");
+        document.getElementById("progressText").innerHTML = `Kesiapan PHPL: ${progressPercent}% - ${progressText}`;
+    }
+
+    function renderTreeTable() {
+        const tbody = document.getElementById("treeTableBody");
+        if(trees.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='6'>Tidak ada data pohon</td></tr>";
+            return;
+        }
+        tbody.innerHTML = "";
+        trees.forEach((tree, index) => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = tree.id;
+            row.insertCell(1).innerText = tree.location;
+            row.insertCell(2).innerText = tree.plantYear;
+            row.insertCell(3).innerText = tree.volume + " m³";
+            row.insertCell(4).innerText = tree.status;
+            const actionCell = row.insertCell(5);
+            const deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "🗑️ Hapus";
+            deleteBtn.className = "btn btn-danger";
+            deleteBtn.style.padding = "4px 8px";
+            deleteBtn.onclick = () => deleteTree(index);
+            actionCell.appendChild(deleteBtn);
+            if(tree.status !== "Ditebang") {
+                const harvestBtn = document.createElement("button");
+                harvestBtn.innerText = "🪓 Tebang";
+                harvestBtn.className = "btn";
+                harvestBtn.style.padding = "4px 8px";
+                harvestBtn.style.marginLeft = "5px";
+                harvestBtn.onclick = () => harvestTree(index);
+                actionCell.appendChild(harvestBtn);
+            }
+        });
+    }
+
+    function harvestTree(index) {
+        const tree = trees[index];
+        if(tree.status === "Ditebang") {
+            alert("Pohon sudah ditebang!");
+            return;
+        }
+        if(confirm(`Tebang pohon ${tree.id} dengan volume ${tree.volume} m³?`)) {
+            addActivityLog("tebang", tree.volume, `Penebangan pohon ${tree.id} di ${tree.location}`);
+            tree.status = "Ditebang";
+            saveData();
+            renderTreeTable();
+            calculateStats();
+            alert(`Pohon ${tree.id} berhasil ditebang. Pastikan melakukan penanaman kembali!`);
+        }
+    }
+
+    function deleteTree(index) {
+        if(confirm(`Hapus pohon ${trees[index].id}?`)) {
+            trees.splice(index, 1);
+            saveData();
+            renderTreeTable();
+            calculateStats();
+        }
+    }
+
+    function showAddTreeModal() {
+        document.getElementById("treeModal").style.display = "flex";
+        document.getElementById("treeId").value = "";
+        document.getElementById("treeLocation").value = "";
+        document.getElementById("treePlantYear").value = new Date().getFullYear();
+        document.getElementById("treeVolume").value = "";
+        document.getElementById("treeStatus").value = "Tumbuh";
+    }
+
+    function addTree() {
+        const id = document.getElementById("treeId").value.trim();
+        const location = document.getElementById("treeLocation").value.trim();
+        const plantYear = parseInt(document.getElementById("treePlantYear").value);
+        const volume = parseFloat(document.getElementById("treeVolume").value);
+        const status = document.getElementById("treeStatus").value;
+        
+        if(!id || !location || isNaN(plantYear) || isNaN(volume) || volume <= 0) {
+            alert("Harap isi semua data dengan benar!");
+            return;
+        }
+        if(trees.some(t => t.id === id)) {
+            alert("ID Pohon sudah ada!");
+            return;
+        }
+        trees.push({ id, location, plantYear, volume, status });
+        if(status === "Tumbuh") {
+            addActivityLog("tanam", 1, `Penanaman pohon baru ${id} di ${location}`);
+        }
+        saveData();
+        renderTreeTable();
+        calculateStats();
+        closeModal();
+        alert(`Pohon ${id} berhasil ditambahkan!`);
+    }
+
+    function closeModal() {
+        document.getElementById("treeModal").style.display = "none";
+    }
+
+    function recordActivity() {
+        const activityType = document.getElementById("activityType").value;
+        let value = parseFloat(document.getElementById("activityValue").value);
+        if(isNaN(value) || value <= 0) {
+            alert("Masukkan jumlah/volume yang valid!");
+            return;
+        }
+        if(activityType === "tebang") {
+            let readyTrees = trees.filter(t => t.status === "Siap Tebang" && t.volume > 0);
+            if(readyTrees.length === 0) {
+                alert("Tidak ada pohon 'Siap Tebang'!");
+                return;
+            }
+            let remainingVolume = value;
+            let tebangDetail = [];
+            while(remainingVolume > 0 && readyTrees.length > 0) {
+                readyTrees.sort((a,b) => b.volume - a.volume);
+                let targetTree = readyTrees[0];
+                let tebangVol = Math.min(targetTree.volume, remainingVolume);
+                targetTree.volume = +(targetTree.volume - tebangVol).toFixed(2);
+                tebangDetail.push(`${targetTree.id} (${tebangVol} m³)`);
+                remainingVolume = +(remainingVolume - tebangVol).toFixed(2);
+                if(targetTree.volume <= 0.01) targetTree.status = "Ditebang";
+                readyTrees = trees.filter(t => t.status === "Siap Tebang" && t.volume > 0.01);
+            }
+            addActivityLog("tebang", value, `Penebangan volume ${value} m³ dari: ${tebangDetail.join(", ")}`);
+            renderTreeTable();
+        } else {
+            let jumlahTanam = Math.floor(value);
+            for(let i = 0; i < jumlahTanam; i++) {
+                let newId = `MT-${String(trees.length + i + 1).padStart(3,'0')}`;
+                let randomVol = (Math.random() * 0.5 + 0.2).toFixed(1);
+                trees.push({
+                    id: newId,
+                    location: "Blok Revegetasi",
+                    plantYear: new Date().getFullYear(),
+                    volume: parseFloat(randomVol),
+                    status: "Tumbuh"
+                });
+            }
+            addActivityLog("tanam", jumlahTanam, `Penanaman ${jumlahTanam} bibit Matoa baru`);
+            renderTreeTable();
+        }
+        saveData();
+        calculateStats();
+        document.getElementById("activityValue").value = "";
+    }
+
+    function renderActivityLog() {
+        const tbody = document.getElementById("activityLogBody");
+        if(activityLog.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='4'>Belum ada aktivitas</td></tr>";
+            return;
+        }
+        tbody.innerHTML = "";
+        activityLog.slice(0, 20).forEach(log => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = log.dateStr;
+            row.insertCell(1).innerText = log.type === "tebang" ? "🪓 Tebang" : "🌱 Tanam";
+            row.insertCell(2).innerText = log.type === "tebang" ? log.value + " m³" : log.value + " pohon";
+            row.insertCell(3).innerText = log.desc;
+        });
+    }
+
+    function exportToCSV() {
+        let csv = "ID,Lokasi,Tahun Tanam,Volume (m³),Status\n";
+        trees.forEach(t => {
+            csv += `${t.id},${t.location},${t.plantYear},${t.volume},${t.status}\n`;
+        });
+        downloadCSV(csv, "inventaris_pohon_matoa.csv");
+        alert("Export data pohon berhasil!");
+    }
+
+    function downloadCSV(csv, filename) {
+        const blob = new Blob([csv], { type: "text/csv" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function refreshTable() {
+        renderTreeTable();
+        renderActivityLog();
+        calculateStats();
+    }
+
+    loadData();
+    renderTreeTable();
+    renderActivityLog();
+    calculateStats();
+    
+    window.onclick = function(event) {
+        if(event.target === document.getElementById("treeModal")) closeModal();
+    }
+</script>
+</body>
+</html>
